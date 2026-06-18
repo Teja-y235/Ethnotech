@@ -1,0 +1,172 @@
+create database  class_db;
+create table students(name varchar(10),id int primary key,dept varchar(6));
+insert into students values("teja",101,"csd");
+INSERT INTO students 
+VALUES
+("Tejaswani",102, 'CSE'),
+('Ravi',103, 'ECE'),
+('Priya',104, 'IT');
+alter table students add phno int;
+select * from students;
+use class_db;
+update students set phno=237126 where id=101;
+select * from students;
+desc students;
+alter table students add email varchar(20);
+alter table students rename column email to address;
+select * from students;
+alter table students drop column address;
+select * from students;
+delete from students where id=104;
+select * from students;
+use class_db;
+create table stds1 (id int auto_increment primary key,name varchar(30),email varchar(30) unique not null,age int,city varchar(30),score decimal(5,2) default 0.00,enroll date,is_Active boolean default true,created_at timestamp default current_timestamp);
+insert into stds1 values (101,"tej","tej@gmail.com",20,"mada",99.09,'2026-09-26',true,'2026-02-12'),
+						(102,"teja","teja@gmail.com",21,"madras",99.53,'2026-06-26',false,'2026-07-12'),
+                        (103,"teju","teju@gmail.com",23,"madan",99.89,'2026-09-27',false,'2026-06-12'),
+                        (104,"tejas","tejas@gmail.com",22,"singapore",99.89,'2026-11-27',true,'2026-12-12'),
+                        (105,"tejaswi","tejaswi@gmail.com",23,"paris",99.00,'2026-12-27',true,'2026-12-12');
+	select * from stds1 where age>=21;
+    select * from stds1 where age>=21 and score>=99.89;
+    select * from stds1 where age>=21 or score>=99.89;
+    select * from stds1  where score between  99.09 and 99.53;
+    select * from stds1 where name like "tejaswi";
+   	select * from stds1 where age is null;
+	select * from stds1 where age is not null;
+	select * from stds1 city order by score;
+    select * from stds1 age order by score;
+    select * from stds1 order by age desc;
+ select * from stds1 order by age desc limit 3;
+set @a=30;
+set @b=40;
+set @c=@a+@b;
+select @a,@b,@c;
+select upper(name),lower(name) from stds1;
+select name,length(name) from stds1;
+select substr(name,1,2) from stds1;
+SELECT TRIM(LEADING 't' FROM 'teja');
+SELECT CEIL(SCORE),FLOOR(SCORE) FROM STDS1;
+ select * from stds1;
+select abs(-25);
+select power(2,5);
+select mod(2,0);
+select rand();
+select truncate(09.87489272,2);
+select datediff(now(),enroll) as day_since from std;
+select date_format(enroll,'%d %m %y') from stds1;
+select city,count(*) as total from stds1 group by city;
+use class_db
+
+
+
+
+
+
+
+
+
+
+
+create database db;
+ERROR 1007 (HY000): Can't create database 'db'; database exists
+mysql> create db;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'db' at line 1
+mysql> drop db;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'db' at line 1
+mysql> create database DB1;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use DB1;
+Database changed
+mysql> CREATE TABLE Employee(
+    ->     emp_id INT PRIMARY KEY,
+    ->     emp_name VARCHAR(50),
+    ->     salary INT
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Employee VALUES
+    -> (1,'Employee1',30000),
+    -> (2,'Employee2',45000),
+    -> (3,'Employee3',50000),
+    -> (4,'Employee4',25000);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Employee;
++--------+-----------+--------+
+| emp_id | emp_name  | salary |
++--------+-----------+--------+
+|      1 | Employee1 |  30000 |
+|      2 | Employee2 |  45000 |
+|      3 | Employee3 |  50000 |
+|      4 | Employee4 |  25000 |
++--------+-----------+--------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM Employee;
++----------+
+| COUNT(*) |
++----------+
+|        4 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT SUM(salary) FROM Employee;
++-------------+
+| SUM(salary) |
++-------------+
+|      150000 |
++-------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT AVG(salary) FROM Employee;
++-------------+
+| AVG(salary) |
++-------------+
+|  37500.0000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MIN(salary) FROM Employee;
++-------------+
+| MIN(salary) |
++-------------+
+|       25000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(salary) FROM Employee;
++-------------+
+| MAX(salary) |
++-------------+
+|       50000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    -> COUNT(*) AS TotalEmployees,
+    -> SUM(salary) AS TotalSalary,
+    -> AVG(salary) AS AverageSalary,
+    -> MIN(salary) AS LowestSalary,
+    -> MAX(salary) AS HighestSalary
+    -> FROM Employee;
++----------------+-------------+---------------+--------------+---------------+
+| TotalEmployees | TotalSalary | AverageSalary | LowestSalary | HighestSalary |
++----------------+-------------+---------------+--------------+---------------+
+|              4 |      150000 |    37500.0000 |        25000 |         50000 |
++----------------+-------------+---------------+--------------+---------------+
+1 row in set (0.00 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
